@@ -1,6 +1,6 @@
 from fastembed import TextEmbedding
 
-from app.config import EMBEDDING_DIM, EMBEDDING_MODEL
+from app.config import EMBEDDING_DIM, EMBEDDING_MODEL, EMBEDDING_MODEL_DIR
 
 _model: TextEmbedding | None = None
 
@@ -8,7 +8,10 @@ _model: TextEmbedding | None = None
 def get_model() -> TextEmbedding:
     global _model
     if _model is None:
-        _model = TextEmbedding(model_name=EMBEDDING_MODEL)
+        if EMBEDDING_MODEL_DIR.is_dir():
+            _model = TextEmbedding(model_name=EMBEDDING_MODEL, specific_model_path=str(EMBEDDING_MODEL_DIR))
+        else:
+            _model = TextEmbedding(model_name=EMBEDDING_MODEL)
     return _model
 
 
